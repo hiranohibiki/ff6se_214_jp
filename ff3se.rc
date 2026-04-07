@@ -1,0 +1,473 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_ICON                ICON                    "ff3se.ico"
+
+IDI_CHECK               ICON                    "check.ico"
+
+IDI_NOT                 ICON                    "not.ico"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_TAB1 DIALOG 0, 0, 440, 250
+STYLE DS_SETFONT | WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    COMBOBOX        IDC_COMBO_MONSTER,10,7,100,197,CBS_DROPDOWNLIST | CBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_PIC_MONSTER,"Static",SS_BITMAP,10,30,85,85
+    COMBOBOX        IDC_COMBO_MONSTER_IMAGE,110,30,90,100,CBS_DROPDOWNLIST | CBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_MONSTER_PALETTE,110,50,90,100,CBS_DROPDOWNLIST | CBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_MONSTER_SIZE,110,70,90,37,CBS_DROPDOWNLIST | CBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_MONSTER_COLORS,110,90,90,35,CBS_DROPDOWNLIST | CBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Mold: 0",IDC_TEXT_MONSTER_MOLD,110,110,90,10
+    CONTROL         "",IDC_PIC_MONSTER_PALETTE,"Static",SS_BITMAP,10,125,192,19
+    LTEXT           "Red",IDC_TEXT_MONSTER_RED,10,150,20,14,SS_CENTERIMAGE
+    LTEXT           "Green",IDC_TEXT_MONSTER_GREEN,10,170,20,14,SS_CENTERIMAGE
+    LTEXT           "Blue",IDC_TEXT_MONSTER_BLUE,10,190,20,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_MONSTER_REDVAL,35,150,10,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_MONSTER_GREENVAL,35,170,10,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_MONSTER_BLUEVAL,35,190,10,14,SS_CENTERIMAGE
+    CONTROL         "",IDC_PIC_EDITMONSTER,"Static",SS_BITMAP,215,30,171,170
+    CONTROL         "",IDC_BUTTON_MONSTER_BRUSH,"Button",BS_OWNERDRAW,406,30,32,32
+    CONTROL         "",IDC_BUTTON_MONSTER_ERASE,"Button",BS_OWNERDRAW,406,65,32,32
+    CONTROL         "",IDC_BUTTON_MONSTER_GRAB,"Button",BS_OWNERDRAW,406,100,32,32
+    CONTROL         "Slider1",IDC_SLIDER_MONSTER_RED,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,150,162,14
+    CONTROL         "Slider1",IDC_SLIDER_MONSTER_GREEN,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,170,162,14
+    CONTROL         "Slider1",IDC_SLIDER_MONSTER_BLUE,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,190,162,14
+    PUSHBUTTON      "Copy Image",IDC_BUTTON_MONSTER_COPY,90,230,70,20
+    PUSHBUTTON      "New Image",IDC_BUTTON_MONSTER_NEW,250,230,70,20
+    PUSHBUTTON      "Exit",IDC_BUTTON_EXIT,340,230,70,20
+    PUSHBUTTON      "Import Image",IDC_BUTTON_MONSTER_IMPORT,10,230,70,20
+    PUSHBUTTON      "Clear Image",IDC_BUTTON_MONSTER_CLEAR,170,230,70,20
+    LTEXT           "Free Space:",IDC_TEXT_MONSTER_FREESPACE,340,14,79,15
+    ICON            IDI_NOT,IDC_PIC_MONSTER_NOFREESPACE,314,7,20,20
+    ICON            IDI_CHECK,IDC_PIC_MONSTER_FREESPACE,314,7,20,20
+    CONTROL         "Transparent",IDC_CHECK_MONSTER_TRANSPARENT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,207,102,11
+    SCROLLBAR       IDC_VSCROLL_MONSTER_EDIT,386,30,12,157,SBS_VERT
+    SCROLLBAR       IDC_HSCROLL_MONSTER_EDIT,216,188,170,10
+    LTEXT           "Magnification: x4",IDC_TEXT_MONSTER_MAGNIFICATION,325,203,60,10
+    CONTROL         "Spin1",IDC_UPDOWN_MONSTER_MAGNIFICATION,"msctls_updown32",UDS_ARROWKEYS,385,203,12,12
+END
+
+IDD_IMPORT_MONS DIALOG 0, 0, 164, 128
+STYLE DS_SETFONT | DS_3DLOOK | DS_CONTROL | WS_CHILD | WS_CLIPSIBLINGS
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "",1119,0,0,60,128
+    CONTROL         105,IDC_MONSPREVIEW,"Static",SS_BITMAP,66,6,85,79
+    LTEXT           "64 x 64",IDC_TEXT_SIZE,63,89,100,15
+    LTEXT           "16 colors",IDC_TEXT_COLORS,63,110,100,15
+END
+
+IDD_TAB3 DIALOG 0, 0, 440, 250
+STYLE DS_SETFONT | WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    COMBOBOX        IDC_COMBO_PORTRAIT,10,7,100,96,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_PIC_PORTRAIT,"Static",SS_BITMAP,10,29,15,13
+    CONTROL         "",IDC_PIC_EDITPORTRAIT,"Static",SS_BITMAP,215,30,171,170
+    CONTROL         "",IDC_BUTTON_PORTRAIT_BRUSH,"Button",BS_OWNERDRAW,406,30,32,32
+    CONTROL         "",IDC_BUTTON_PORTRAIT_ERASE,"Button",BS_OWNERDRAW,406,65,32,32
+    CONTROL         "",IDC_BUTTON_PORTRAIT_GRAB,"Button",BS_OWNERDRAW,406,100,32,32
+    PUSHBUTTON      "Exit",IDC_BUTTON_EXIT,340,230,70,20
+    PUSHBUTTON      "Copy Image",IDC_BUTTON_PORTRAIT_COPY,90,230,70,20
+    PUSHBUTTON      "Import Image",IDC_BUTTON_PORTRAIT_IMPORT,10,230,70,20
+    PUSHBUTTON      "Clear Image",IDC_BUTTON_PORTRAIT_CLEAR,170,230,70,20
+    CONTROL         "",IDC_PIC_PORTRAIT_PALETTE,"Static",SS_BITMAP,10,125,192,19
+    LTEXT           "Red",IDC_TEXT_PORTRAIT_RED,10,150,20,14,SS_CENTERIMAGE
+    LTEXT           "Green",IDC_TEXT_PORTRAIT_GREEN,10,170,20,14,SS_CENTERIMAGE
+    LTEXT           "Blue",IDC_TEXT_PORTRAIT_BLUE,10,190,20,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_PORTRAIT_REDVAL,35,150,10,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_PORTRAIT_GREENVAL,35,170,10,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_PORTRAIT_BLUEVAL,35,190,10,14,SS_CENTERIMAGE
+    CONTROL         "Slider1",IDC_SLIDER_PORTRAIT_RED,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,150,162,14
+    CONTROL         "Slider1",IDC_SLIDER_PORTRAIT_GREEN,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,170,162,14
+    CONTROL         "Slider1",IDC_SLIDER_PORTRAIT_BLUE,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,190,162,14
+    COMBOBOX        IDC_COMBO_PORTRAIT_PALETTE,13,104,90,125,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    SCROLLBAR       IDC_HSCROLL_PORTRAIT_EDIT,216,188,170,10
+    SCROLLBAR       IDC_VSCROLL_PORTRAIT_EDIT,386,30,12,157,SBS_VERT
+    LTEXT           "Magnification: x4",IDC_TEXT_PORTRAIT_MAGNIFICATION,325,203,60,10
+    CONTROL         "Spin1",IDC_UPDOWN_PORTRAIT_MAGNIFICATION,
+                    "msctls_updown32",UDS_ARROWKEYS,385,203,12,12
+    CONTROL         "Transparent",IDC_CHECK_PORTRAIT_TRANSPARENT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,207,102,11
+END
+
+IDD_COPY_IMAGE DIALOG 0, 0, 185, 95
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 8, "MS Sans Serif"
+BEGIN
+    LISTBOX         IDC_COPY_LIST,7,7,98,81,WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Copy Image",IDC_COPY_OK,115,7,63,22
+    PUSHBUTTON      "Cancel",IDC_COPY_CANCEL,115,38,63,23
+END
+
+IDD_LOADING DIALOG 0, 0, 186, 49
+STYLE DS_SYSMODAL | DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION
+FONT 8, "MS Sans Serif"
+BEGIN
+    CTEXT           "",IDC_TEXT_LOAD,7,7,172,35,SS_CENTERIMAGE
+END
+
+IDD_CHANGE_BACK DIALOG 0, 0, 432, 218
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change background image"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDC_CHANGE_BACK_OK,7,194,78,17
+    PUSHBUTTON      "Cancel",IDC_CHANGE_BACK_CANCEL,107,194,78,17
+    CONTROL         "",IDC_PIC_BACK1,"Static",SS_BITMAP,20,15,85,85
+    CONTROL         "",IDC_PIC_BACK2,"Static",SS_BITMAP,120,15,85,85
+    CONTROL         "",IDC_PIC_BACK3,"Static",SS_BITMAP,220,15,85,85
+    CONTROL         "",IDC_PIC_BACK4,"Static",SS_BITMAP,320,15,85,85
+    CONTROL         "",IDC_PIC_BACK5,"Static",SS_BITMAP,20,100,85,85
+    CONTROL         "",IDC_PIC_BACK6,"Static",SS_BITMAP,120,100,85,85
+    CONTROL         "",IDC_PIC_BACK7,"Static",SS_BITMAP,220,100,85,85
+    CONTROL         "",IDC_PIC_BACK8,"Static",SS_BITMAP,320,100,85,85
+    SCROLLBAR       IDC_CHANGE_BACK_SCROLL,413,14,12,168,SBS_VERT
+END
+
+IDD_GRID DIALOG 0, 0, 177, 87
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change grid settings"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDC_GRID_OK,120,4,50,14
+    PUSHBUTTON      "Cancel",IDC_GRID_CANCEL,120,24,50,14
+    CONTROL         "Don't show grid",IDC_GRID_NOSHOW,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,10,14,68,10
+    CONTROL         "Show pixel grid",IDC_GRID_SHOWPIXEL,"Button",BS_AUTORADIOBUTTON | WS_TABSTOP,10,31,67,12
+    CONTROL         "Show tile grid",IDC_GRID_SHOWTILE,"Button",BS_AUTORADIOBUTTON | WS_TABSTOP,10,47,67,17
+    LTEXT           "Show grid when magnification is at least:",IDC_GRID_TEXT,4,68,133,12
+    LTEXT           "20",IDC_GRID_MAG,145,67,11,12,NOT WS_GROUP
+    CONTROL         "Spin1",IDC_GRID_UPDOWN,"msctls_updown32",UDS_ARROWKEYS,157,65,13,13
+    CONTROL         "",IDC_STATIC,"Static",SS_ETCHEDFRAME | SS_SUNKEN,4,4,82,62
+END
+
+IDD_TAB4 DIALOGEX 0, 0, 441, 251
+STYLE DS_SETFONT | WS_CHILD
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    PUSHBUTTON      "Exit",IDC_BUTTON_EXIT,340,230,70,20
+    COMBOBOX        IDC_COMBO_CHARACTER,13,7,91,96,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_PIC_CHARACTER_PALETTE,"Static",SS_BITMAP,10,125,192,19
+    LTEXT           "Red",IDC_TEXT_CHARACTER_RED,10,150,20,14,SS_CENTERIMAGE
+    LTEXT           "Green",IDC_TEXT_CHARACTER_GREEN,10,170,20,14,SS_CENTERIMAGE
+    LTEXT           "Blue",IDC_TEXT_CHARACTER_BLUE,10,190,20,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_CHARACTER_REDVAL,35,150,10,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_CHARACTER_GREENVAL,35,170,10,14,SS_CENTERIMAGE
+    LTEXT           "0",IDC_TEXT_CHARACTER_BLUEVAL,35,190,10,14,SS_CENTERIMAGE
+    CONTROL         "Slider1",IDC_SLIDER_CHARACTER_RED,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,150,162,14
+    CONTROL         "Slider1",IDC_SLIDER_CHARACTER_GREEN,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,170,162,14
+    CONTROL         "Slider1",IDC_SLIDER_CHARACTER_BLUE,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,45,190,162,14
+    CONTROL         "Transparent",IDC_CHECK_CHARACTER_TRANSPARENT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,9,208,102,11
+    CONTROL         "",IDC_PIC_EDITCHARACTER,"Static",SS_BITMAP,215,30,171,170
+    CONTROL         "",IDC_BUTTON_CHARACTER_BRUSH,"Button",BS_OWNERDRAW,406,30,32,32
+    CONTROL         "",IDC_BUTTON_CHARACTER_ERASE,"Button",BS_OWNERDRAW,406,65,32,32
+    CONTROL         "",IDC_BUTTON_CHARACTER_GRAB,"Button",BS_OWNERDRAW,406,100,32,32
+    SCROLLBAR       IDC_HSCROLL_CHARACTER_EDIT,216,188,170,10
+    SCROLLBAR       IDC_VSCROLL_CHARACTER_EDIT,386,30,12,157,SBS_VERT
+    LTEXT           "Magnification: x4",IDC_TEXT_CHARACTER_MAGNIFICATION,325,203,60,10
+    CONTROL         "Spin1",IDC_UPDOWN_CHARACTER_MAGNIFICATION,
+                    "msctls_updown32",UDS_ARROWKEYS,385,203,12,12
+    CONTROL         "",IDC_PIC_CHARACTER_SPRITE,"Static",SS_BITMAP,107,7,85,110
+    PUSHBUTTON      "Import Sprites",IDC_BUTTON_CHARACTER_IMPORT,10,230,70,20
+    COMBOBOX        IDC_COMBO_CHARACTER_PALETTE,13,108,90,125,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Clear Sprite",IDC_BUTTON_CHARACTER_CLEAR,170,230,70,20
+    PUSHBUTTON      "Copy Sprite",IDC_BUTTON_CHARACTER_COPY,90,230,70,20
+END
+
+IDD_CHOICE DIALOG 0, 0, 186, 63
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDC_CHOICE_OK,129,7,50,14
+    PUSHBUTTON      "Cancel",IDC_CHOICE_CANCEL,129,24,50,14
+    CONTROL         "",IDC_CHOICE_1,"Button",BS_AUTORADIOBUTTON,7,7,122,12
+    CONTROL         "",IDC_CHOICE_2,"Button",BS_AUTORADIOBUTTON,7,25,122,12
+    CONTROL         "",IDC_CHOICE_3,"Button",BS_AUTORADIOBUTTON,7,44,122,12
+END
+
+IDD_EXPORT DIALOGEX 0, 0, 166, 76
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    DEFPUSHBUTTON   "OK",IDC_EXPORT_OK,7,54,50,14
+    PUSHBUTTON      "Cancel",IDC_EXPORT_CANCEL,107,55,50,14
+    LTEXT           "Export to:",IDC_TEXT_EXPORT_TO,7,7,33,9
+    EDITTEXT        IDC_EDIT_EXPORT_FILENAME,7,17,94,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse ...",IDC_BUTTON_EXPORT_BROWSE,106,16,52,15
+    LTEXT           "File type:",IDC_TEXT_EXPORT_FILETYPE,7,35,32,10
+    COMBOBOX        IDC_COMBO_EXPORT_FILETYPE,43,33,46,67,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_TAB1, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 247
+    END
+
+    IDD_IMPORT_MONS, DIALOG
+    BEGIN
+        RIGHTMARGIN, 161
+    END
+
+    IDD_TAB3, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        TOPMARGIN, 7
+    END
+
+    IDD_COPY_IMAGE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 178
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_LOADING, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 42
+    END
+
+    IDD_CHANGE_BACK, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 425
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 211
+    END
+
+    IDD_GRID, DIALOG
+    BEGIN
+        LEFTMARGIN, 4
+        RIGHTMARGIN, 170
+        TOPMARGIN, 4
+        BOTTOMMARGIN, 80
+    END
+
+    IDD_TAB4, DIALOG
+    BEGIN
+        LEFTMARGIN, 2
+        RIGHTMARGIN, 440
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 250
+    END
+
+    IDD_CHOICE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 56
+    END
+
+    IDD_EXPORT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 158
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 69
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_BRUSH               BITMAP                  "brush.bmp"
+
+IDB_BRUSH2              BITMAP                  "brush2.bmp"
+
+IDB_ERASE               BITMAP                  "erase.bmp"
+
+IDB_ERASE2              BITMAP                  "erase2.bmp"
+
+IDB_GRAB                BITMAP                  "grab.bmp"
+
+IDB_GRAB2               BITMAP                  "grab2.bmp"
+
+IDB_BACK1               BITMAP                  "back1.bmp"
+
+IDB_BACK2               BITMAP                  "back2.bmp"
+
+IDB_BACK3               BITMAP                  "back3.bmp"
+
+IDB_BACK4               BITMAP                  "back4.bmp"
+
+IDB_BACK5               BITMAP                  "back5.bmp"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MENU MENU
+BEGIN
+    POPUP "File"
+    BEGIN
+        MENUITEM "&Open ...\tCTRL+O",           IDR_FILE_OPEN
+        MENUITEM "&Save \tCTRL+S",              IDR_FILE_SAVE, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tCTRL+X",               IDR_FILE_EXIT
+    END
+    POPUP "&Image", GRAYED
+    BEGIN
+        MENUITEM "&Import",                     IDR_IMAGE_IMPORT
+        MENUITEM "&Export",                     IDR_IMAGE_EXPORT
+        MENUITEM "&Clear",                      IDR_IMAGE_CLEAR
+        MENUITEM "Flip &horizontal",            IDR_IMAGE_FLIP_HORIZONTAL
+        MENUITEM "Flip &vertical",              IDR_IMAGE_FLIP_VERTICAL
+    END
+    POPUP "&Options"
+    BEGIN
+        MENUITEM "&Grid settings",              IDR_OPTIONS_GRID
+        MENUITEM "Change &Background ...",      IDR_OPTIONS_CHANGEBACK, GRAYED
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Cursor
+//
+
+IDC_CURSOR_GRAB         CURSOR                  "grab.cur"
+
+IDC_CURSOR_BRUSH        CURSOR                  "brush.cur"
+
+IDC_CURSOR_ERASE        CURSOR                  "erase.cur"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDR_ACCELERATOR ACCELERATORS
+BEGIN
+    "O",            IDR_FILE_OPEN,          VIRTKEY, CONTROL, NOINVERT
+    "S",            IDR_FILE_SAVE,          VIRTKEY, CONTROL, NOINVERT
+    "X",            IDR_FILE_EXIT,          VIRTKEY, CONTROL, NOINVERT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_EXPORT AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_TAB4 AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE               "Final Fantasy 3 Sprite Editor V. 2.14"
+END
+
+STRINGTABLE
+BEGIN
+    IDR_FILE_SAVE           "Save the changed data to the ROM"
+    IDR_FILE_EXIT           "Exit the program"
+    IDR_FILE_OPEN           "Open a ROM for editing"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
