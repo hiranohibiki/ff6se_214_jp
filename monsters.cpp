@@ -14,6 +14,33 @@
 
 Monsters monsters;
 
+static void setFallbackMonsterName(int index, char* name, size_t size)
+{
+	if (index < 384)
+	{
+		sprintf_s(name, size, "Monster %03d", index);
+		return;
+	}
+
+	static const char* esperNames[] = {
+		"Ramuh", "Ifrit", "Shiva", "Siren", "Terrato", "Shoat", "Maduin",
+		"Bismark", "Stray", "Palidor", "Tritoch", "Odin", "Raiden",
+		"Bahamut", "Alexander", "Crusader", "Ragnarok", "Kirin",
+		"Zoneseek", "Carbunkl", "Phantom", "Sraphim", "Golem",
+		"Unicorn", "Fenrir", "Starlet", "Phoenix"
+	};
+
+	const int esperIndex = index - 384;
+	if (esperIndex >= 0 && esperIndex < ARRAYSIZE(esperNames))
+	{
+		sprintf_s(name, size, "%s", esperNames[esperIndex]);
+	}
+	else
+	{
+		sprintf_s(name, size, "Esper %02d", esperIndex);
+	}
+}
+
 /*************************************/
 Monsters::Monsters(void)
 {
@@ -230,47 +257,69 @@ void Monsters::loadMonsNames(int handle)
 	BYTE *ptr;
 	char name[21];
 	int i, j;
+	int monsterNameAddress = headerAdjust(0x0FC250);
+	int monsterNameLength = 10;
+	int esperNameAddress = headerAdjust(0x26F8E1);
+	int esperNameLength = 8;
+
+	if (romVersion == RomVersion::FF3U)
+	{
+		monsterNameAddress = headerAdjust(0x0FCA00);
+		monsterNameLength = 8;
+		esperNameAddress = headerAdjust(0x2D770E);
+		esperNameLength = 8;
+	}
 
 	temp = (BYTE *)malloc(384 * 10);
 
-	_lseek(handle, headerAdjust(0xFC250), SEEK_SET);
+	_lseek(handle, monsterNameAddress, SEEK_SET);
 
-	_read(handle, temp, 384 * 10);
+	_read(handle, temp, 384 * monsterNameLength);
 
 	ptr = temp;
-
-	name[10] = 0;
 
 	for (i = 0; i < 384; i++)
 	{
 		ZeroMemory(name, 21);
-		memcpy(name, ptr, 10);
-		for (j = 0; j < 10; j++)
+		memcpy(name, ptr, monsterNameLength);
+		for (j = 0; j < monsterNameLength; j++)
 		{
 			name[j] = tileChar(name[j]);
 		}
-		for (j = 9; (j >= 0) && (name[j] == ' '); j--)
+		for (j = monsterNameLength - 1; (j >= 0) && (name[j] == ' '); j--)
 		{
 			name[j] = 0;
 		}
+
+		if (isJapaneseRom() || name[0] == 0 || strchr(name, '?') != NULL)
+		{
+			setFallbackMonsterName(i, name, sizeof(name));
+		}
+
 		monster[i].setName(name);
-		ptr += 10;
+		ptr += monsterNameLength;
 	}
 
 	//Read in Esper names
-	_lseek(handle, headerAdjust(0x26F8E1), SEEK_SET);
+	_lseek(handle, esperNameAddress, SEEK_SET);
 	for (i = 384; i < 411; i++)
 	{
 		ZeroMemory(name, 21);
-		_read(handle, temp, 8);
-		for (j = 0; j < 8; j++)
+		_read(handle, temp, esperNameLength);
+		for (j = 0; j < esperNameLength; j++)
 		{
 			name[j] = tileChar(temp[j]);
 		}
-		for (j = 7; (j >= 0) && (name[j] == ' '); j--)
+		for (j = esperNameLength - 1; (j >= 0) && (name[j] == ' '); j--)
 		{
 			name[j] = 0;
 		}
+
+		if (isJapaneseRom() || name[0] == 0 || strchr(name, '?') != NULL)
+		{
+			setFallbackMonsterName(i, name, sizeof(name));
+		}
+
 		monster[i].setName(name);
 	}
 

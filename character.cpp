@@ -18,6 +18,21 @@ USHORT operaOffset[(numWalkPics + 3) * 6];
 USHORT walkPoseOffset[(numWalkPics + 1) * 6];
 USHORT walkOffset[numWalkPics * 6];
 
+static int getCharacterLayoutTableAddress()
+{
+	return headerAdjust(isJapaneseRom() ? 0x00D108 : 0x00D03A);
+}
+
+static int getCharacterPointerLowTableAddress()
+{
+	return headerAdjust(isJapaneseRom() ? 0x00D3C0 : 0x00D2F2);
+}
+
+static int getCharacterPointerHighTableAddress()
+{
+	return headerAdjust(isJapaneseRom() ? 0x00D50A : 0x00D43C);
+}
+
 /*************************************/
 Character::Character(void)
 {
@@ -92,6 +107,11 @@ void Character::copyImage(int num, int copyAll)
 		for (i = 0; i < tilesPerImage; i++)
 		{
 			int offset = offsets[copyAll * tilesPerImage + i] * 2;
+			if ((offset < 0) || (offset + 64 > static_cast<int>(character[num].tiles.size())) ||
+				(offset + 64 > static_cast<int>(tiles.size())))
+			{
+				continue;
+			}
 			auto start = character[num].tiles.cbegin() + offset;
 			auto end = start + 64;
 			std::copy(start, end, tiles.begin() + offset);
@@ -236,9 +256,12 @@ void Character::createBitmaps(void)
 		{
 			for (x = 0; x < getTileHeight(); x++)
 			{
-				pics[num_pics - 1].copyTile(&tiles[offset[(num_pics - 1) * getTileHeight() * getTileWidth() + y * getTileHeight() + x] * 2], x, y);
-				int v = (num_pics - 1) * getTileHeight() * getTileWidth() + y * getTileHeight() + x;
-				USHORT q = offset[(num_pics - 1) * getTileHeight() * getTileWidth() + y * getTileHeight() + x];
+				const int offsetIndex = (num_pics - 1) * getTileHeight() * getTileWidth() + y * getTileHeight() + x;
+				const int tileIndex = offset[offsetIndex] * 2;
+				if (tileIndex >= 0 && tileIndex + 64 <= static_cast<int>(tiles.size()))
+				{
+					pics[num_pics - 1].copyTile(&tiles[tileIndex], x, y);
+				}
 			}
 		}
 
@@ -255,7 +278,12 @@ void Character::createBitmaps(void)
 		{
 			for (x = 0; x < getTileWidth(); x++)
 			{
-				pics[i].copyTile(&tiles[offset[i * getTileHeight() * getTileWidth() + y * getTileWidth() + x] * 2], x, y);
+				const int offsetIndex = i * getTileHeight() * getTileWidth() + y * getTileWidth() + x;
+				const int tileIndex = offset[offsetIndex] * 2;
+				if (tileIndex >= 0 && tileIndex + 64 <= static_cast<int>(tiles.size()))
+				{
+					pics[i].copyTile(&tiles[tileIndex], x, y);
+				}
 			}
 		}
 	}
@@ -281,6 +309,8 @@ void Character::load(int handle, BYTE num)
 	BYTE c;
 	BYTE *ptr;
 	int i;
+	const int pointerLowTable = getCharacterPointerLowTableAddress();
+	const int pointerHighTable = getCharacterPointerHighTableAddress();
 
 	if (num <= 15)
 		type = FULL;
@@ -325,13 +355,13 @@ void Character::load(int handle, BYTE num)
 		fixedPalette = false;
 
 	//Load tiles
-	_lseek(handle, headerAdjust(0x00D2F2) + num * 2, SEEK_SET);
+	_lseek(handle, pointerLowTable + num * 2, SEEK_SET);
 	_read(handle, &c, 1);
 	address = c;
 	_read(handle, &c, 1);
 	address += c * 256;
 
-	_lseek(handle, headerAdjust(0x00D43C) + num * 2, SEEK_SET);
+	_lseek(handle, pointerHighTable + num * 2, SEEK_SET);
 	_read(handle, &c, 1);
 
 	address += c * 65536;
@@ -344,13 +374,13 @@ void Character::load(int handle, BYTE num)
 	}
 	else
 	{
-		_lseek(handle, headerAdjust(0x00D2F2) + (num + 1) * 2, SEEK_SET);
+		_lseek(handle, pointerLowTable + (num + 1) * 2, SEEK_SET);
 		_read(handle, &c, 1);
 		next_address = c;
 		_read(handle, &c, 1);
 		next_address += c * 256;
 
-		_lseek(handle, headerAdjust(0x00D43C) + (num + 1) * 2, SEEK_SET);
+		_lseek(handle, pointerHighTable + (num + 1) * 2, SEEK_SET);
 		_read(handle, &c, 1);
 
 		next_address += c * 65536;
@@ -367,6 +397,14 @@ void Character::load(int handle, BYTE num)
 	}
 
 	tileOffset = address;
+
+	if (address < 0 || size <= 0 || (address + size) > static_cast<int>(charTiles.size()))
+	{
+		size = 0x80;
+		tiles.assign(getNumTiles() * 64, 0);
+		createBitmaps();
+		return;
+	}
 
 	ptr = &charTiles[address];
 
@@ -551,7 +589,12 @@ void Character::setPixel(BYTE num, int x, int y, BYTE c)
 {
 	const USHORT *offsets = getTileOffsets();
 	int width = num == numFullPics - 1 ? getTileHeight() : getTileWidth();
-	tiles[(offsets[num * 6 + (y / 8) * width + (x / 8)] * 2) + (y % 8) * 8 + (x % 8)] = c;
+	const int tileIndex = offsets[num * 6 + (y / 8) * width + (x / 8)] * 2;
+	const int pixelIndex = tileIndex + (y % 8) * 8 + (x % 8);
+	if (pixelIndex >= 0 && pixelIndex < static_cast<int>(tiles.size()))
+	{
+		tiles[pixelIndex] = c;
+	}
 
 	createBitmaps();
 }
@@ -712,7 +755,7 @@ bool loadCharacters(char *filename)
 
 	USHORT tileBuffer[115 * TILES_PER_PIC];
 
-	_lseek(handle, headerAdjust(0x0D03A), SEEK_SET);
+	_lseek(handle, getCharacterLayoutTableAddress(), SEEK_SET);
 	_read(handle, tileBuffer, 114 * BYTES_PER_PIC);
 	tileBuffer[114 * TILES_PER_PIC] = 0x0AE0;
 	tileBuffer[114 * TILES_PER_PIC + 1] = 0x0B00;
@@ -760,7 +803,7 @@ void loadCharPals(int handle)
 	BYTE *ptr;
 	BYTE c1, c2;
 
-	data.reserve(1024);
+	data.resize(1024);
 
 	_lseek(handle, headerAdjust(0x268200), SEEK_SET);
 

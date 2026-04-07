@@ -19,7 +19,20 @@ void switchToTab(BYTE);
 char tileChar(BYTE);
 LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM);
 
+enum class RomVersion
+{
+	Unknown,
+	FF3U,
+	FF6J,
+};
+
 extern bool headered;
+extern RomVersion romVersion;
+
+RomVersion detectRomVersion(int handle);
+const char* getRomDisplayName(void);
+bool isJapaneseRom(void);
+
 inline int mem2ROM(int address)
 {
 	return address - 0xC00000 + (headered ? 0x200 : 0x000);

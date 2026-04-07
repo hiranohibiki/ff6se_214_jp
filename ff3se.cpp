@@ -32,11 +32,77 @@ HBITMAP backBMP, back2BMP;
 Bitmap backBmp, back2Bmp;
 
 bool headered = true;
+RomVersion romVersion = RomVersion::Unknown;
 
 int tabSelected = 0;
 
 char ff3seTitle[80];
 char ROMname[1024] = "";
+
+static unsigned long updateCrc32(unsigned long crc, const BYTE* buffer, int length)
+{
+	for (int i = 0; i < length; ++i)
+	{
+		crc ^= buffer[i];
+		for (int bit = 0; bit < 8; ++bit)
+		{
+			unsigned long mask = (crc & 1UL) ? 0xFFFFFFFFUL : 0UL;
+			crc = (crc >> 1) ^ (0xEDB88320UL & mask);
+		}
+	}
+
+	return crc;
+}
+
+RomVersion detectRomVersion(int handle)
+{
+	const long originalPos = _tell(handle);
+	const long fileLength = _filelength(handle);
+	const long copierHeaderSize = (fileLength % 0x400) == 0x200 ? 0x200 : 0;
+	BYTE buffer[4096];
+	int bytesRead = 0;
+	unsigned long crc = 0xFFFFFFFFUL;
+
+	_lseek(handle, copierHeaderSize, SEEK_SET);
+
+	while ((bytesRead = _read(handle, buffer, sizeof(buffer))) > 0)
+	{
+		crc = updateCrc32(crc, buffer, bytesRead);
+	}
+
+	_lseek(handle, originalPos, SEEK_SET);
+
+	crc ^= 0xFFFFFFFFUL;
+
+	if (crc == 0xA27F1C7AUL)
+	{
+		return RomVersion::FF3U;
+	}
+	if (crc == 0x45EF5AC8UL)
+	{
+		return RomVersion::FF6J;
+	}
+
+	return RomVersion::Unknown;
+}
+
+const char* getRomDisplayName(void)
+{
+	switch (romVersion)
+	{
+	case RomVersion::FF3U:
+		return "Final Fantasy III (North America)";
+	case RomVersion::FF6J:
+		return "Final Fantasy VI (Japan)";
+	default:
+		return "Final Fantasy VI";
+	}
+}
+
+bool isJapaneseRom(void)
+{
+	return romVersion == RomVersion::FF6J;
+}
 
 void cleanup(void)
 {
@@ -106,7 +172,7 @@ RGBTRIPLE COLORREFtoRGB(long color)
 
 	r.rgbtRed = color & 0xFF;
 	r.rgbtGreen = (color & 0xFF00) >> 8;
-	r.rgbtBlue = (color & 0xFF0000) >> 16;
+	r.rgbtBlue = static_cast<BYTE>((color & 0xFF0000) >> 16);
 	return r;
 }
 
@@ -380,7 +446,7 @@ BYTE openROM(BYTE num)
 	{
 		ZeroMemory(filename, 1024);
 
-		char title[80] = "Select location of Final Fantasy III ROM";
+		char title[80] = "Select location of Final Fantasy VI ROM";
 
 		of.Flags = OFN_EXPLORER | OFN_HIDEREADONLY | OFN_FILEMUSTEXIST;
 		of.hInstance = hInst;
@@ -411,7 +477,7 @@ BYTE openROM(BYTE num)
 	hLoad = CreateDialog(hInst, MAKEINTRESOURCE(IDD_LOADING), hWnd, NULL);
 	SetWindowText(hLoad, ff3seTitle);
 	hText = GetDlgItem(hLoad, IDC_TEXT_LOAD);
-	SetWindowText(hText, "Loading Final Fantasy III ROM ...");
+	SetWindowText(hText, "Loading Final Fantasy VI ROM ...");
 	GetWindowRect(hWnd, &r);
 	SetWindowPos(hLoad, HWND_NOTOPMOST, r.left + 150, r.top + 100, 0, 0, SWP_NOSIZE | SWP_SHOWWINDOW);
 	UpdateWindow(hLoad);
@@ -424,25 +490,17 @@ BYTE openROM(BYTE num)
 		return 2;
 	}
 
-	//Check to see if it's a valid Final Fantasy III ROM
-	_lseek(handle, 0x220, SEEK_SET);
+	const long fileLength = _filelength(handle);
+	headered = (fileLength % 0x400) == 0x200;
+	romVersion = detectRomVersion(handle);
 
-	_read(handle, &c, 1);
-	if (c == 0xA2)
+	if (romVersion == RomVersion::Unknown)
 	{
-		headered = true;
-	}
-	else
-	{
-		_lseek(handle, 0x20, SEEK_SET);
+		_lseek(handle, headered ? 0x220 : 0x20, SEEK_SET);
 		_read(handle, &c, 1);
-		if (c == 0xA2)
+		if (c != 0xA2)
 		{
-			headered = false;
-		}
-		else
-		{
-			if (MessageBox(NULL, "This file does not appear to be a valid Final Fantasy III ROM. Do you want to load it anyway?",
+			if (MessageBox(NULL, "This file does not appear to be a supported Final Fantasy VI / Final Fantasy III ROM. Do you want to load it anyway?",
 				ff3seTitle, MB_YESNO | MB_ICONWARNING | MB_TASKMODAL) == IDNO)
 			{
 				DestroyWindow(hLoad);
