@@ -339,7 +339,7 @@ void Character::load(int handle, BYTE num)
 	if (num < 22)
 	{
 		//Get palette number
-		_lseek(handle, headerAdjust(0x2D02B) + num, SEEK_SET);
+		_lseek(handle, headerAdjust(0x2CFCD) + num, SEEK_SET);
 		_read(handle, &palette, 1);
 		if (palette > 8)
 			palette = 0;
@@ -445,7 +445,7 @@ void Character::save(int handle, BYTE num)
 
 	if (num < 22)
 	{
-		_lseek(handle, headerAdjust(0x2D02B) + num, SEEK_SET);
+		_lseek(handle, headerAdjust(0x2CFCD) + num, SEEK_SET);
 
 		_write(handle, &palette, 1);
 	}

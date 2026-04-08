@@ -300,7 +300,7 @@ bool loadPortraits(char *filename)
 
 	loadPortraitPals(handle);
 
-	_lseek(handle, headerAdjust(0x37100), SEEK_SET);
+	_lseek(handle, headerAdjust(0x37894), SEEK_SET);
 	for (i = 0; i < 18; i++)
 	{
 		_read(handle, &c, 1);
@@ -380,7 +380,7 @@ void savePortraitPals(int handle)
 	}
 	_write(handle, &temp, 32 * 19);
 
-	_lseek(handle, headerAdjust(0x37100), SEEK_SET);
+	_lseek(handle, headerAdjust(0x37894), SEEK_SET);
 	for (i = 0; i < 18; i++)
 	{
 		c = portrait[i].getPalNum();
