@@ -66,9 +66,9 @@ public:
 	{
 		return mold;
 	}
-	inline void setName(char *n)
+	inline void setName(const char *n)
 	{
-		strcpy(name, n);
+		strcpy_s(name, n);
 	}
 
 private:

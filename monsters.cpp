@@ -1,5 +1,7 @@
 #include "stdafx.h"
 
+#include <string>
+
 #include "monsters.h"
 #include "ff3se.h"
 
@@ -41,6 +43,67 @@ static void setFallbackMonsterName(int index, char* name, size_t size)
 	}
 }
 
+static wchar_t decodeFF6JChar(BYTE value)
+{
+	static const wchar_t table[256] = {
+		0x0000, 0x000A, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013,
+		0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013,
+		0x30D0, 0x3070, 0x30D3, 0x3073, 0x30D6, 0x3076, 0x30D9, 0x3079, 0x30DC, 0x307C, 0x30AC, 0x304C, 0x30AE, 0x304E, 0x30B0, 0x3050,
+		0x30B2, 0x3052, 0x30B4, 0x3054, 0x30B6, 0x3056, 0x30B8, 0x3058, 0x30BA, 0x305A, 0x30BC, 0x305C, 0x30BE, 0x305E, 0x30C0, 0x3060,
+		0x30C2, 0x3062, 0x30C5, 0x3065, 0x30C7, 0x3067, 0x30C9, 0x3069, 0x30F4, 0x30D1, 0x3071, 0x30D4, 0x3074, 0x30D7, 0x3077, 0x30DA,
+		0x307A, 0x30DD, 0x307D, 0xFF10, 0xFF11, 0xFF12, 0xFF13, 0xFF14, 0xFF15, 0xFF16, 0xFF17, 0xFF18, 0xFF19, 0xFF2D, 0xFF28, 0xFF30,
+		0x30CF, 0x306F, 0x30D2, 0x3072, 0x30D5, 0x3075, 0x30D8, 0x3078, 0x30DB, 0x307B, 0x30AB, 0x304B, 0x30AD, 0x304D, 0x30AF, 0x304F,
+		0x30B1, 0x3051, 0x30B3, 0x3053, 0x30B5, 0x3055, 0x30B7, 0x3057, 0x30B9, 0x3059, 0x30BB, 0x305B, 0x30BD, 0x305D, 0x30BF, 0x305F,
+		0x30C1, 0x3061, 0x30C4, 0x3064, 0x30C6, 0x3066, 0x30C8, 0x3068, 0x30A6, 0x3046, 0x30A2, 0x3042, 0x30A4, 0x3044, 0x30A8, 0x3048,
+		0x30AA, 0x304A, 0x30CA, 0x306A, 0x30CB, 0x306B, 0x30CC, 0x306C, 0x30CD, 0x306D, 0x30CE, 0x306E, 0x30DE, 0x307E, 0x30DF, 0x307F,
+		0x30E0, 0x3080, 0x30E1, 0x3081, 0x30E2, 0x3082, 0x30E9, 0x3089, 0x30EA, 0x308A, 0x30EB, 0x308B, 0x30EC, 0x308C, 0x30ED, 0x308D,
+		0x30E4, 0x3084, 0x30E6, 0x3086, 0x30E8, 0x3088, 0x30EF, 0x308F, 0x30F3, 0x3093, 0x30F2, 0x3092, 0x30C3, 0x3063, 0x30E3, 0x3083,
+		0x30E5, 0x3085, 0x30E7, 0x3087, 0x30A1, 0x30FC, 0x30A3, 0x2026, 0x30A5, 0x0021, 0x30A7, 0x003F, 0x30A9, 0x3001, 0x002F, 0x003A,
+		0x300C, 0x300D, 0x3002, 0x002B, 0x2191, 0x2192, 0x3013, 0x00D7, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013,
+		0x30FB, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013,
+		0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013, 0x3013
+	};
+
+	return table[value];
+}
+
+static void appendWideAsAnsi(std::string& text, wchar_t wideChar)
+{
+	if (wideChar == 0)
+	{
+		return;
+	}
+
+	wchar_t wideText[2] = { wideChar, 0 };
+	char buffer[8];
+	const int len = WideCharToMultiByte(932, 0, wideText, -1, buffer, sizeof(buffer), NULL, NULL);
+	if (len > 1)
+	{
+		text.append(buffer, len - 1);
+	}
+}
+
+static std::string decodeFF6JText(const BYTE* bytes, int length)
+{
+	std::string text;
+
+	for (int i = 0; i < length; ++i)
+	{
+		if (bytes[i] == 0x00 || bytes[i] == 0xFF)
+		{
+			continue;
+		}
+
+		if (bytes[i] == 0x01)
+		{
+			break;
+		}
+
+		appendWideAsAnsi(text, decodeFF6JChar(bytes[i]));
+	}
+
+	return text;
+}
 /*************************************/
 Monsters::Monsters(void)
 {
@@ -257,9 +320,9 @@ void Monsters::loadMonsNames(int handle)
 	BYTE *ptr;
 	char name[21];
 	int i, j;
-	int monsterNameAddress = headerAdjust(0x0FC250);
-	int monsterNameLength = 10;
-	int esperNameAddress = headerAdjust(0x26F8E1);
+	int monsterNameAddress = headerAdjust(0x0FCA00);
+	int monsterNameLength = 8;
+	int esperNameAddress = headerAdjust(0x2D770E);
 	int esperNameLength = 8;
 
 	if (romVersion == RomVersion::FF3U)
@@ -281,19 +344,34 @@ void Monsters::loadMonsNames(int handle)
 	for (i = 0; i < 384; i++)
 	{
 		ZeroMemory(name, 21);
-		memcpy(name, ptr, monsterNameLength);
-		for (j = 0; j < monsterNameLength; j++)
+		if (isJapaneseRom())
 		{
-			name[j] = tileChar(name[j]);
+			std::string decoded = decodeFF6JText(ptr, monsterNameLength);
+			if (decoded.empty())
+			{
+				setFallbackMonsterName(i, name, sizeof(name));
+			}
+			else
+			{
+				strncpy_s(name, sizeof(name), decoded.c_str(), _TRUNCATE);
+			}
 		}
-		for (j = monsterNameLength - 1; (j >= 0) && (name[j] == ' '); j--)
+		else
 		{
-			name[j] = 0;
-		}
+			memcpy(name, ptr, monsterNameLength);
+			for (j = 0; j < monsterNameLength; j++)
+			{
+				name[j] = tileChar(name[j]);
+			}
+			for (j = monsterNameLength - 1; (j >= 0) && (name[j] == ' '); j--)
+			{
+				name[j] = 0;
+			}
 
-		if (isJapaneseRom() || name[0] == 0 || strchr(name, '?') != NULL)
-		{
-			setFallbackMonsterName(i, name, sizeof(name));
+			if (name[0] == 0 || strchr(name, '?') != NULL)
+			{
+				setFallbackMonsterName(i, name, sizeof(name));
+			}
 		}
 
 		monster[i].setName(name);
@@ -306,18 +384,33 @@ void Monsters::loadMonsNames(int handle)
 	{
 		ZeroMemory(name, 21);
 		_read(handle, temp, esperNameLength);
-		for (j = 0; j < esperNameLength; j++)
+		if (isJapaneseRom())
 		{
-			name[j] = tileChar(temp[j]);
+			std::string decoded = decodeFF6JText(temp, esperNameLength);
+			if (decoded.empty())
+			{
+				setFallbackMonsterName(i, name, sizeof(name));
+			}
+			else
+			{
+				strncpy_s(name, sizeof(name), decoded.c_str(), _TRUNCATE);
+			}
 		}
-		for (j = esperNameLength - 1; (j >= 0) && (name[j] == ' '); j--)
+		else
 		{
-			name[j] = 0;
-		}
+			for (j = 0; j < esperNameLength; j++)
+			{
+				name[j] = tileChar(temp[j]);
+			}
+			for (j = esperNameLength - 1; (j >= 0) && (name[j] == ' '); j--)
+			{
+				name[j] = 0;
+			}
 
-		if (isJapaneseRom() || name[0] == 0 || strchr(name, '?') != NULL)
-		{
-			setFallbackMonsterName(i, name, sizeof(name));
+			if (name[0] == 0 || strchr(name, '?') != NULL)
+			{
+				setFallbackMonsterName(i, name, sizeof(name));
+			}
 		}
 
 		monster[i].setName(name);
