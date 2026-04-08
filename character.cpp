@@ -20,17 +20,17 @@ USHORT walkOffset[numWalkPics * 6];
 
 static int getCharacterLayoutTableAddress()
 {
-	return headerAdjust(isJapaneseRom() ? 0x00D108 : 0x00D03A);
+	return headerAdjust(isJapaneseRom() ? 0x00CF6C : 0x00D03A);
 }
 
 static int getCharacterPointerLowTableAddress()
 {
-	return headerAdjust(isJapaneseRom() ? 0x00D3C0 : 0x00D2F2);
+	return headerAdjust(isJapaneseRom() ? 0x00D224 : 0x00D2F2);
 }
 
 static int getCharacterPointerHighTableAddress()
 {
-	return headerAdjust(isJapaneseRom() ? 0x00D50A : 0x00D43C);
+	return headerAdjust(isJapaneseRom() ? 0x00D36E : 0x00D43C);
 }
 
 /*************************************/
